@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Calculator, Check, Copy, MessageCircle } from 'lucide-react';
 import { BRAND_INFO, PRICING_ITEMS } from '../data/siteConfig';
 
@@ -22,6 +22,15 @@ export function QuoteCalculator({
   const [width, setWidth] = useState('3.2');
   const [directArea, setDirectArea] = useState('14.4');
   const [copiedNotice, setCopiedNotice] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const activeItem =
     PRICING_ITEMS.find((item) => item.id === selectedItemId) || PRICING_ITEMS[0];
@@ -55,20 +64,40 @@ export function QuoteCalculator({
 
   const copySummary = async () => {
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(summaryText);
-      } else {
+      let copied = false;
+      if (
+        typeof navigator !== 'undefined' &&
+        navigator.clipboard &&
+        typeof navigator.clipboard.writeText === 'function'
+      ) {
+        try {
+          await navigator.clipboard.writeText(summaryText);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (!copied && typeof document !== 'undefined' && document.body) {
         const tempArea = document.createElement('textarea');
         tempArea.value = summaryText;
+        tempArea.setAttribute('readonly', '');
         tempArea.style.position = 'fixed';
         tempArea.style.opacity = '0';
+        tempArea.style.pointerEvents = 'none';
         document.body.appendChild(tempArea);
         tempArea.select();
-        document.execCommand('copy');
+        copied = document.execCommand('copy');
         document.body.removeChild(tempArea);
       }
-      setCopiedNotice(true);
-      window.setTimeout(() => setCopiedNotice(false), 3500);
+
+      setCopiedNotice(copied);
+      if (copied) {
+        if (copyTimerRef.current !== null) {
+          window.clearTimeout(copyTimerRef.current);
+        }
+        copyTimerRef.current = window.setTimeout(() => setCopiedNotice(false), 3500);
+      }
     } catch {
       setCopiedNotice(false);
     }

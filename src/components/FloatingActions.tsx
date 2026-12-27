@@ -6,7 +6,7 @@ export function FloatingActions() {
   return (
     <div
       aria-label="Liên hệ nhanh"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex flex-col items-end gap-2.5"
+      className="fixed floating-safe-pos z-30 flex flex-col items-end gap-2.5"
     >
       <a
         href={BRAND_INFO.facebookUrl}

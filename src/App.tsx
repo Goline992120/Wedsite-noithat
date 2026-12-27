@@ -4,7 +4,9 @@ import { ContactSection, FacebookIcon } from './components/ContactSection';
 import { FaqSection } from './components/FaqSection';
 import { FloatingActions } from './components/FloatingActions';
 import { Header } from './components/Header';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PortfolioSection } from './components/PortfolioSection';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { QuoteCalculator } from './components/QuoteCalculator';
 import { ResilientImage } from './components/ResilientImage';
 import {
@@ -246,16 +248,23 @@ export default function App() {
       </main>
 
       {/* 9. Quiet Footer */}
-      <footer className="bg-[#221D18] text-[#EAE1D6] border-t border-[#3A3229]">
+      <footer className="bg-[#221D18] text-[#EAE1D6] border-t border-[#3A3229] safe-bottom">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between border-b border-[#FAF7F2]/12 pb-8">
-            <div>
-              <p className="text-lg font-bold tracking-[0.06em] text-[#FAF7F2]">
-                {BRAND_INFO.shortLogo}
-              </p>
-              <p className="mt-1.5 text-sm text-[#C6BCB0]">
-                {BRAND_INFO.brandName} · Thi công nội thất nhựa trọn gói tại Rạch Giá
-              </p>
+            <div className="flex items-center gap-4">
+              <img
+                src="/apple-touch-icon.png"
+                alt="Logo Hùng Sữa Decor - Nội Thất Rạch Giá"
+                className="h-14 w-14 rounded-xl border border-[#D5BA8A]/35 shrink-0"
+              />
+              <div>
+                <p className="text-lg font-bold tracking-[0.06em] text-[#FAF7F2]">
+                  {BRAND_INFO.shortLogo}
+                </p>
+                <p className="mt-1 text-sm text-[#C6BCB0]">
+                  {BRAND_INFO.brandName} · Thi công nội thất nhựa trọn gói tại Rạch Giá
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -284,6 +293,7 @@ export default function App() {
                 <FacebookIcon className="h-4 w-4 text-[#D5BA8A]" />
                 Facebook
               </a>
+              <PWAInstallButton variant="footer" />
             </div>
           </div>
 
@@ -312,6 +322,7 @@ export default function App() {
         </div>
       </footer>
 
+      <OfflineIndicator />
       <FloatingActions />
     </div>
   );

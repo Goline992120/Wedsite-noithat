@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { BRAND_INFO } from '../data/siteConfig';
+import { PWAInstallButton } from './PWAInstallButton';
 
 const NAV_LINKS = [
   { href: '#trang-chu', label: 'Trang chủ' },
@@ -33,7 +34,7 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-40 w-full safe-top transition-colors duration-200 ${
         isScrolled
           ? 'bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E4DACB]'
           : 'bg-[#FAF7F2] border-b border-[#E4DACB]/80'
@@ -123,6 +124,7 @@ export function Header() {
             >
               Chat Zalo tư vấn
             </a>
+            <PWAInstallButton variant="menu" />
           </div>
         </div>
       )}
